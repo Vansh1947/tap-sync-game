@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Icon Generator</title>
+</head>
+
+<body>
+    <canvas id="canvas512" width="512" height="512"></canvas>
+    <canvas id="canvas192" width="192" height="192"></canvas>
+    <br>
+    <button onclick="download512()">Download 512x512</button>
+    <button onclick="download192()">Download 192x192</button>
+
+    <script>
+        function drawIcon(canvas) {
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            const center = size / 2;
+
+            // Background
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, size, size);
+
+            // Create gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#22d3ee');
+            gradient.addColorStop(1, '#a855f7');
+
+            // Outer ring
+            ctx.strokeStyle = gradient;
+            ctx.globalAlpha = 0.3;
+            ctx.lineWidth = size * 0.04;
+            ctx.beginPath();
+            ctx.arc(center, center, size * 0.39, 0, 2 * Math.PI);
+            ctx.stroke();
+
+            // Middle ring
+            ctx.globalAlpha = 0.6;
+            ctx.lineWidth = size * 0.032;
+            ctx.beginPath();
+            ctx.arc(center, center, size * 0.27, 0, 2 * Math.PI);
+            ctx.stroke();
+
+            // Inner circle (target)
+            ctx.globalAlpha = 0.8;
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(center, center, size * 0.16, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // Center dot (perfect timing)
+            ctx.globalAlpha = 1.0;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(center, center, size * 0.06, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+
+        drawIcon(document.getElementById('canvas512'));
+        drawIcon(document.getElementById('canvas192'));
+
+        function download512() {
+            const canvas = document.getElementById('canvas512');
+            const link = document.createElement('a');
+            link.download = 'icon-512.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function download192() {
+            const canvas = document.getElementById('canvas192');
+            const link = document.createElement('a');
+            link.download = 'icon-192.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+
+</html>
